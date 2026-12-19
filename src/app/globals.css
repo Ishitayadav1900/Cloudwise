@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #050814;
+  --color-navy-900: #070b19;
+  --color-navy-850: #0c1224;
+  --color-navy-800: #0f1629;
+  --color-navy-700: #161f38;
+  --color-navy-600: #243054;
+  --color-navy-500: #334373;
+
+  --color-purple-glow: #a855f7;
+  --color-purple-brand: #7c3aed;
+  --color-indigo-brand: #6366f1;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #070b19;
+  --bg-surface: #0f1629;
+  --bg-elevated: #161f38;
+  --border-subtle: #243054;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Subtle navy + purple ambient background glow */
+.cloudwise-bg {
+  background-color: #070b19;
+  background-image:
+    radial-gradient(at 12% 8%, rgba(124, 58, 237, 0.14) 0px, transparent 42%),
+    radial-gradient(at 88% 12%, rgba(99, 102, 241, 0.12) 0px, transparent 40%),
+    radial-gradient(at 50% 95%, rgba(168, 85, 247, 0.08) 0px, transparent 45%);
+}
+
+/* Reusable glass-subtle dark navy card */
+.cw-card {
+  background-color: rgba(15, 22, 41, 0.88);
+  border: 1px solid #243054;
+  border-radius: 1rem;
+  backdrop-filter: blur(8px);
+}
+
+.cw-card-elevated {
+  background-color: rgba(22, 31, 56, 0.9);
+  border: 1px solid #2d3b66;
+  border-radius: 0.875rem;
+}
+
+.cw-input {
+  background-color: #090e1f;
+  border: 1px solid #243054;
+  border-radius: 0.625rem;
+  color: #f1f5f9;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.cw-input:focus {
+  outline: none;
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.22);
+}
+
+.cw-btn-primary {
+  background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+  color: #ffffff;
+  border-radius: 0.625rem;
+  font-weight: 600;
+  transition: transform 120ms ease, box-shadow 150ms ease, opacity 150ms ease;
+}
+
+.cw-btn-primary:hover:not(:disabled) {
+  box-shadow: 0 6px 20px -4px rgba(124, 58, 237, 0.55);
+  transform: translateY(-1px);
+}
+
+.cw-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cw-btn-secondary {
+  background-color: #161f38;
+  color: #e2e8f0;
+  border: 1px solid #2d3b66;
+  border-radius: 0.625rem;
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.cw-btn-secondary:hover:not(:disabled) {
+  background-color: #1e2a4a;
+  border-color: #4f46e5;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070b19;
+}
+::-webkit-scrollbar-thumb {
+  background: #243054;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4338ca;
+}
